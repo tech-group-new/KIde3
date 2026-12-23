@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="de" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KIde KI Dedektor — Kostenloser KI-Detektor für Bild, Text &amp; Video</title>
+  <meta property="og:site_name" content="KIde KI Dedektor" />
+  <meta property="og:title" content="KIde KI Dedektor" />
+  <meta property="og:description" content="KIde KI Dedektor ist ein kostenloser KI-Detektor. Prüfe Bilder, Texte und Videos direkt im Browser auf KI-Erstellung." />
+  <meta name="description" content="KIde KI Dedektor ist ein kostenloser KI-Detektor. Prüfe Bilder, Texte und Videos direkt im Browser auf KI-Erstellung." />
+  <meta name="keywords" content="KIde, KIde KI Dedektor, KI Detektor, KI-Detektor, KI Erkennung, Echt oder KI" />
+  <meta name="author" content="TechGroup Schweiz" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Sofort-Icon für die Browser-Tableiste (SVG) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2300f5ff'/%3E%3Cstop offset='100%25' stop-color='%23b829ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='24' height='24' rx='6' fill='url(%23g)'/%3E%3Cpath d='M12 5L5 9l7 4 7-4-7-4zM5 15l7 4 7-4M5 12l7 4 7-4' stroke='%2307070b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+
+  <!-- Zusätzlich für Google, sobald favicon.png im selben Ordner liegt -->
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+
+  <!-- Strukturierte Daten für Google (Webseiten-Name) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "KIde KI Dedektor",
+    "url": "https://jj-goodgood.github.io/Kide./"
+  }
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #07070b;
+      --card-bg: rgba(15, 16, 26, 0.78);
+      --neon-cyan: #00f5ff;
+      --neon-purple: #b829ff;
+      --neon-green: #00ff9d;
+      --neon-pink: #ff2a85;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-dark);
+      color: #f1f5f9;
+      font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 42px 42px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Langsam bewegende Farbpunkte (Ambient Orbs) im Hintergrund */
+    .bg-orbs {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(95px);
+      opacity: 0.28;
+      will-change: transform;
+    }
+
+    .orb-1 {
+      width: 460px;
+      height: 460px;
+      background: var(--neon-cyan);
+      top: -100px;
+      left: -80px;
+      animation: floatOrb1 22s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 520px;
+      height: 520px;
+      background: var(--neon-purple);
+      top: 10%;
+      right: -120px;
+      animation: floatOrb2 26s ease-in-out infinite alternate;
+    }
+
+    .orb-3 {
+      width: 440px;
+      height: 440px;
+      background: var(--neon-green);
+      bottom: -120px;
+      left: 35%;
+      opacity: 0.18;
+      animation: floatOrb3 28s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrb1 {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(180px, 110px) scale(1.12); }
+      100% { transform: translate(70px, 230px) scale(0.95); }
+    }
+
+    @keyframes floatOrb2 {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-190px, 130px) scale(1.08); }
+      100% { transform: translate(-90px, -60px) scale(0.92); }
+    }
+
+    @keyframes floatOrb3 {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-160px, -110px) scale(1.15); }
+      100% { transform: translate(140px, -70px) scale(0.96); }
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .neon-text-gradient {
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple), var(--neon-green));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .neon-border-active {
+      border-color: rgba(0, 245, 255, 0.7) !important;
+      box-shadow: 0 0 22px rgba(0, 245, 255, 0.25), inset 0 0 18px rgba(0, 245, 255, 0.08);
+    }
+
+    .btn-neon {
+      background: linear-gradient(90deg, #00f5ff, #b829ff);
+      color: #05060a;
+      font-weight: 700;
+      box-shadow: 0 0 25px rgba(0, 245, 255, 0.35), 0 0 35px rgba(184, 41, 255, 0.25);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-neon:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 0 32px rgba(0, 245, 255, 0.55), 0 0 42px rgba(184, 41, 255, 0.45);
+    }
+
+    .btn-neon:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Schlichte Text-Navigation oben ohne Button-Look */
+    .nav-link {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: #94a3b8;
+      padding: 0.35rem 0.2rem;
+      font-weight: 500;
+      transition: color 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .nav-link:hover {
+      color: #ffffff;
+    }
+
+    .nav-link.active {
+      color: #00f5ff;
+      border-bottom-color: #00f5ff;
+    }
+
+    .feature-card {
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 245, 255, 0.45);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 0 22px rgba(0, 245, 255, 0.14);
+    }
+
+    .dropzone {
+      border: 2px dashed rgba(0, 245, 255, 0.32);
+      background: rgba(0, 245, 255, 0.025);
+      transition: all 0.22s ease;
+    }
+
+    .dropzone:hover,
+    .dropzone.dragover {
+      border-color: var(--neon-cyan);
+      background: rgba(0, 245, 255, 0.07);
+      box-shadow: 0 0 28px rgba(0, 245, 255, 0.18);
+    }
+
+    /* Scan Laser Animation */
+    .scan-overlay {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scan-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #00f5ff, #b829ff, transparent);
+      box-shadow: 0 0 18px #00f5ff, 0 0 28px #b829ff;
+      animation: scanMove 1.6s ease-in-out infinite;
+    }
+
+    @keyframes scanMove {
+      0% { top: 0%; opacity: 0.2; }
+      50% { top: 96%; opacity: 1; }
+      100% { top: 0%; opacity: 0.2; }
+    }
+
+    /* Gauge */
+    .gauge-ring {
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+    .gauge-progress {
+      transition: stroke-dashoffset 1s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.4s ease;
+    }
+
+    /* Custom Scrollbar for Terms Box */
+    .terms-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .terms-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 10px;
+    }
+    .terms-scroll::-webkit-scrollbar-thumb {
+      background: rgba(0, 245, 255, 0.4);
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+  <!-- Bewegliche Hintergrund-Farbpunkte -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Terms & Conditions Modal (AGB) -->
+  <div id="terms-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#07070b]/90 backdrop-blur-xl">
+    <div class="glass-card neon-border-active rounded-3xl max-w-xl w-full p-6 sm:p-8 flex flex-col max-h-[90vh]">
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-10 h-10 rounded-xl bg-[#00f5ff]/15 border border-[#00f5ff]/40 flex items-center justify-center text-[#00f5ff]">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+          </svg>
+        </div>
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">Willkommen bei KIde KI Dedektor</h2>
+          <p class="text-xs font-mono text-slate-400">Bitte bestätige die Geschäftsbedingungen, um zu starten.</p>
+        </div>
+      </div>
+
+      <!-- Checkbox + Link zum Aufklappen -->
+      <div class="space-y-4">
+        <label class="flex items-start gap-3 cursor-pointer select-none group">
+          <input id="terms-checkbox" type="checkbox" class="mt-1 w-4 h-4 accent-[#00f5ff] rounded cursor-pointer" />
+          <span class="text-xs sm:text-sm text-slate-300 group-hover:text-white transition leading-relaxed">
+            Ich habe die
+            <button type="button" id="toggle-terms-link" class="text-[#00f5ff] underline font-semibold hover:text-[#b829ff] transition">
+              Geschäftsbedingungen (AGB)
+            </button>
+            gelesen und stimme ihnen ausdrücklich zu.
+          </span>
+        </label>
+
+        <!-- Eingeklappte AGB-Box -->
+        <div id="terms-text-box" class="hidden terms-scroll overflow-y-auto max-h-56 rounded-2xl bg-[#0b0c14] border border-white/10 p-4 sm:p-5 text-sm text-slate-300 space-y-3 leading-relaxed">
+          <p class="font-semibold text-[#00f5ff]">Allgemeines (Unsere AGB)</p>
+          <p>KIde KI Dedektor ist ein Bild-, Text- und Video-KI-Erkennungsmodell, das eine ungefähre Einschätzung gibt und nicht für endgültige Entscheidungen genutzt werden sollte.</p>
+        </div>
+
+        <button id="terms-accept-btn" disabled class="btn-neon w-full py-3.5 rounded-2xl text-sm sm:text-base">
+          Akzeptieren &amp; fortfahren
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header (halbtransparent, schlichte Wörter ohne Button-Rahmen) -->
+  <header class="w-full border-b border-white/10 backdrop-blur-md sticky top-0 z-30 bg-[#07070b]/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 min-h-16 py-2 flex flex-wrap items-center justify-between gap-4">
+      <!-- Logo links (klickbar -> zurück zur Startseite) -->
+      <button id="logo-home-btn" type="button" class="flex items-center gap-3 text-left bg-transparent border-0 p-0 cursor-pointer">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#00f5ff] to-[#b829ff] flex items-center justify-center shadow-[0_0_18px_rgba(0,245,255,0.45)]">
+          <svg class="w-5 h-5 text-[#07070b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div>
+          <span class="text-xl font-bold tracking-tight text-white">KIde</span>
+          <span class="text-xs font-mono uppercase tracking-widest ml-2 text-[#00f5ff]">KI Dedektor</span>
+        </div>
+      </button>
+
+      <!-- Navigation oben: Home ganz links, nur die Wörter -->
+      <nav class="flex items-center gap-5 sm:gap-8 order-3 sm:order-2 w-full sm:w-auto justify-center text-sm sm:text-base">
+        <button id="tab-home" type="button" class="nav-link active">Home</button>
+        <button id="tab-image" type="button" class="nav-link">Bild</button>
+        <button id="tab-text" type="button" class="nav-link">
+          Text <span class="text-xs font-mono font-normal opacity-70">(Beta)</span>
+        </button>
+        <button id="tab-video" type="button" class="nav-link">Video</button>
+      </nav>
+
+      <!-- Über TechGroup ganz rechts: nur die Wörter -->
+      <button id="tab-about" type="button" class="nav-link order-2 sm:order-3 text-sm sm:text-base">
+        Über TechGroup
+      </button>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-16 flex flex-col justify-center">
+
+    <!-- STARTSEITE (Home) -->
+    <section id="home-view" class="text-center py-6 sm:py-12">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-[#00ff9d] mb-6">
+        <span class="w-2 h-2 rounded-full bg-[#00ff9d] animate-pulse"></span>
+        Willkommen bei KIde KI Dedektor!
+      </div>
+      <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-6">
+        KIde KI Dedektor:<br />
+        <span class="neon-text-gradient">Echt oder KI-generiert?</span>
+      </h1>
+      <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto mb-10">
+        Wähle oben in der Leiste <strong class="text-slate-200">Bild</strong>, <strong class="text-slate-200">Text (Beta)</strong> oder <strong class="text-slate-200">Video</strong> aus. KIde KI Dedektor analysiert Metadaten, Rauschmuster, Sprachstruktur und Frame-Konsistenz direkt in deinem Browser.
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-4xl mx-auto text-left">
+        <button id="card-image" type="button" class="glass-card feature-card rounded-2xl p-6 text-left">
+          <p class="text-[#00f5ff] font-semibold text-lg mb-2">Bild-Analyse</p>
+          <p class="text-sm text-slate-400 leading-relaxed">Prüft Kamera-EXIF, KI-Signaturen, Rausch-Struktur und Farbsättigung.</p>
+        </button>
+        <button id="card-text" type="button" class="glass-card feature-card rounded-2xl p-6 text-left">
+          <p class="text-[#00ff9d] font-semibold text-lg mb-2">Text-Analyse</p>
+          <p class="text-sm text-slate-400 leading-relaxed">Erkennt Satz-Varianz (Burstiness), Wort-Diversität und typische KI-Floskeln.</p>
+        </button>
+        <button id="card-video" type="button" class="glass-card feature-card rounded-2xl p-6 text-left">
+          <p class="text-[#b829ff] font-semibold text-lg mb-2">Video-Analyse</p>
+          <p class="text-sm text-slate-400 leading-relaxed">Prüft Videolänge, Dateigröße, Auflösung und Bewegungs-Delta der Frames.</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- ÜBER TECHGROUP (eigene Seite im gleichen Stil) -->
+    <section id="about-view" class="hidden glass-card rounded-3xl p-8 sm:p-12 neon-border-active max-w-4xl w-full mx-auto">
+      <div class="flex items-center gap-4 mb-6">
+        <div class="w-12 h-12 rounded-2xl bg-[#b829ff]/15 border border-[#b829ff]/40 flex items-center justify-center text-[#b829ff]">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <div>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white">Über TechGroup</h2>
+          <p class="text-xs font-mono text-[#00f5ff] uppercase tracking-widest mt-1">Schweiz</p>
+        </div>
+      </div>
+      <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-8">
+        KIde KI Dedektor ist ein Projekt von TechGroup. Wir kommen aus der Schweiz und wollen bestmögliche Webseiten für dich auf den Markt bringen! Wir haben unter anderem auch KnowitAll gemacht.
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-5">
+          <p class="text-[#00f5ff] font-semibold mb-1">Unsere Mission</p>
+          <p class="text-sm text-slate-400">Moderne, schnelle und hilfreiche Webseiten direkt für den Alltag.</p>
+        </div>
+        <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-5">
+          <p class="text-[#b829ff] font-semibold mb-1">Weitere Projekte</p>
+          <p class="text-sm text-slate-400">Unter anderem KnowitAll und KIde KI Dedektor — entwickelt von TechGroup Schweiz.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANALYSE-BEREICH (Bild / Text / Video) -->
+    <section id="tool-view" class="hidden glass-card rounded-3xl p-6 sm:p-10 neon-border-active max-w-5xl w-full mx-auto">
+      <!-- Eigene Web-Meldung (statt Browser-Alert) -->
+      <div id="web-alert" class="hidden mb-6 rounded-2xl bg-[#ff2a85]/12 border border-[#ff2a85]/50 px-4 py-3.5 text-sm text-[#ff8ab8] flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <svg class="w-5 h-5 shrink-0 text-[#ff2a85]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+          </svg>
+          <span id="web-alert-text"></span>
+        </div>
+        <button type="button" id="web-alert-close" class="text-xs font-mono text-[#ff8ab8] hover:text-white transition px-1.5">✕</button>
+      </div>
+
+      <!-- Panel: Image -->
+      <div id="panel-image" class="space-y-4">
+        <div id="image-dropzone" class="dropzone relative rounded-2xl p-10 sm:p-14 min-h-[340px] flex flex-col items-center justify-center text-center cursor-pointer">
+          <input id="image-input" type="file" accept="image/*" class="hidden" />
+          <div id="image-placeholder">
+            <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-[#00f5ff]/10 border border-[#00f5ff]/30 flex items-center justify-center text-[#00f5ff]">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <p class="text-xl sm:text-2xl font-semibold text-white mb-2">Bild hier ablegen oder klicken</p>
+            <p class="text-sm sm:text-base text-slate-400">JPG, PNG, WEBP — bis 20 MB</p>
+          </div>
+          <div id="image-preview-wrap" class="hidden flex-col items-center w-full">
+            <div id="image-scan-container" class="relative rounded-xl overflow-hidden max-h-96 border border-white/10">
+              <img id="image-preview" src="" alt="Vorschau" class="max-h-96 w-auto object-contain block" />
+              <div id="image-scan-line" class="scan-line hidden"></div>
+            </div>
+            <p id="image-filename" class="mt-4 text-xs sm:text-sm font-mono text-[#00f5ff]"></p>
+          </div>
+        </div>
+        <div class="flex justify-end">
+          <button id="image-clear-btn" type="button" class="hidden inline-flex items-center gap-1.5 text-sm text-[#ff2a85] hover:text-[#ff6da9] transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3M4 7h16"/>
+            </svg>
+            <span>Bild löschen</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Panel: Text -->
+      <div id="panel-text" class="hidden space-y-4">
+        <div class="relative">
+          <textarea id="text-input" rows="12" placeholder="Füge hier den Text ein, den KIde KI Dedektor auf KI-Muster (Satzlängen-Varianz, typische KI-Floskeln, Wortwiederholungen, Burstiness) prüfen soll..."
+            class="w-full min-h-[340px] rounded-2xl bg-[#0b0c14] border border-white/10 focus:border-[#00f5ff] focus:outline-none focus:ring-2 focus:ring-[#00f5ff]/20 p-5 sm:p-6 text-slate-100 placeholder-slate-500 text-base sm:text-lg leading-relaxed resize-y"></textarea>
+          <div class="flex items-center justify-between mt-3 text-xs sm:text-sm font-mono text-slate-400">
+            <span id="text-counter">0 Wörter • 0 Zeichen</span>
+            <button id="text-clear-btn" type="button" class="inline-flex items-center gap-1.5 text-[#ff2a85] hover:text-[#ff6da9] transition font-sans font-medium">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3M4 7h16"/>
+              </svg>
+              <span>Text löschen</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel: Video -->
+      <div id="panel-video" class="hidden space-y-4">
+        <div id="video-dropzone" class="dropzone relative rounded-2xl p-10 sm:p-14 min-h-[340px] flex flex-col items-center justify-center text-center cursor-pointer">
+          <input id="video-input" type="file" accept="video/*" class="hidden" />
+          <div id="video-placeholder">
+            <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-[#b829ff]/10 border border-[#b829ff]/30 flex items-center justify-center text-[#b829ff]">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <p class="text-xl sm:text-2xl font-semibold text-white mb-2">Video hier ablegen oder klicken</p>
+            <p class="text-sm sm:text-base text-slate-400">MP4, WEBM, MOV — Frame-Analyse lokal im Browser</p>
+          </div>
+          <div id="video-preview-wrap" class="hidden flex-col items-center w-full">
+            <div class="relative rounded-xl overflow-hidden max-h-96 border border-white/10">
+              <video id="video-preview" controls class="max-h-96 w-auto block"></video>
+              <div id="video-scan-line" class="scan-line hidden"></div>
+            </div>
+            <p id="video-filename" class="mt-4 text-xs sm:text-sm font-mono text-[#b829ff]"></p>
+          </div>
+        </div>
+        <div class="flex justify-end">
+          <button id="video-clear-btn" type="button" class="hidden inline-flex items-center gap-1.5 text-sm text-[#ff2a85] hover:text-[#ff6da9] transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3M4 7h16"/>
+            </svg>
+            <span>Video löschen</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Analyze Button -->
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button id="analyze-btn" class="btn-neon w-full sm:w-auto px-12 py-4 rounded-2xl text-base sm:text-lg flex items-center justify-center gap-2.5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+          </svg>
+          <span>Jetzt analysieren</span>
+        </button>
+      </div>
+
+      <!-- Loading Status -->
+      <div id="status-bar" class="hidden mt-6 text-center">
+        <p id="status-text" class="text-sm font-mono text-[#00f5ff] animate-pulse">Scanne Signatur &amp; Muster...</p>
+      </div>
+
+      <!-- Results Section -->
+      <div id="results-section" class="hidden mt-10 pt-8 border-t border-white/10">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+          <!-- Gauge -->
+          <div class="flex flex-col items-center justify-center">
+            <div class="relative w-44 h-44 flex items-center justify-center">
+              <svg class="w-44 h-44 gauge-ring" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="10"/>
+                <circle id="gauge-circle" class="gauge-progress" cx="60" cy="60" r="50" fill="none" stroke="#00f5ff" stroke-width="10"
+                        stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16"/>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span id="score-value" class="text-4xl font-bold font-mono text-white">0%</span>
+                <span class="text-xs uppercase tracking-widest text-slate-400">KI-Score</span>
+              </div>
+            </div>
+            <div id="verdict-badge" class="mt-3 px-4 py-1.5 rounded-full text-sm font-bold border"></div>
+          </div>
+
+          <!-- Summary & Metrics -->
+          <div class="md:col-span-2 space-y-4">
+            <h2 id="verdict-title" class="text-2xl font-bold text-white">Ergebnis</h2>
+            <p id="verdict-desc" class="text-slate-300 text-sm sm:text-base"></p>
+
+            <div id="metrics-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2"></div>
+
+            <div class="rounded-xl bg-white/5 border border-white/10 p-3.5 text-xs text-slate-400 leading-relaxed">
+              <strong class="text-slate-200">Transparenz-Hinweis:</strong> KIde KI Dedektor arbeitet zu 100 % lokal in deinem Browser mit heuristischen Prüfungen (Metadaten, Rauschverteilung, Sprachvarianz, Frame-Deltas). Die Ergebnisse sind eine fundierte Einschätzung und keine 100-%-Garantie.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 py-6 text-center text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>© 2026 <strong class="text-slate-300">KIde KI Dedektor</strong> — Alle Rechte vorbehalten.</span>
+      <button id="open-terms-btn" class="text-slate-400 hover:text-white hover:underline transition">
+        Geschäftsbedingungen
+      </button>
+    </div>
+  </footer>
+
+  <!-- Hidden Canvas for Image/Video Analysis -->
+  <canvas id="analysis-canvas" class="hidden"></canvas>
+
+  <script>
+    // --- Terms & Conditions (AGB) Gate ---
+    let termsAccepted = false;
+    const termsModal = document.getElementById('terms-modal');
+    const termsCheckbox = document.getElementById('terms-checkbox');
+    const termsAcceptBtn = document.getElementById('terms-accept-btn');
+    const openTermsBtn = document.getElementById('open-terms-btn');
+    const toggleTermsLink = document.getElementById('toggle-terms-link');
+    const termsTextBox = document.getElementById('terms-text-box');
+
+    function showTermsModal(openText = false) {
+      termsModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      if (openText) {
+        termsTextBox.classList.remove('hidden');
+      } else {
+        termsTextBox.classList.add('hidden');
+      }
+    }
+
+    function hideTermsModal() {
+      termsModal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    showTermsModal(false);
+
+    toggleTermsLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      termsTextBox.classList.toggle('hidden');
+    });
+
+    termsCheckbox.addEventListener('change', () => {
+      termsAcceptBtn.disabled = !termsCheckbox.checked;
+    });
+
+    termsAcceptBtn.addEventListener('click', () => {
+      if (!termsCheckbox.checked) return;
+      termsAccepted = true;
+      hideTermsModal();
+    });
+
+    openTermsBtn.addEventListener('click', () => {
+      termsCheckbox.checked = termsAccepted;
+      termsAcceptBtn.disabled = !termsCheckbox.checked;
+      showTermsModal(true);
+    });
+
+    // --- Eigene Web-Meldung (ersetzt alert) ---
+    const webAlert = document.getElementById('web-alert');
+    const webAlertText = document.getElementById('web-alert-text');
+    const webAlertClose = document.getElementById('web-alert-close');
+
+    function showWebAlert(message) {
+      webAlertText.textContent = message;
+      webAlert.classList.remove('hidden');
+    }
+    function hideWebAlert() {
+      webAlert.classList.add('hidden');
+    }
+    webAlertClose.addEventListener('click', hideWebAlert);
+
+    // State
+    let currentMode = null;
+    let selectedImageFile = null;
+    let selectedVideoFile = null;
+
+    // Views & Navigation Elements
+    const homeView = document.getElementById('home-view');
+    const aboutView = document.getElementById('about-view');
+    const toolView = document.getElementById('tool-view');
+    const logoHomeBtn = document.getElementById('logo-home-btn');
+
+    const tabHome = document.getElementById('tab-home');
+    const tabImage = document.getElementById('tab-image');
+    const tabText = document.getElementById('tab-text');
+    const tabVideo = document.getElementById('tab-video');
+    const tabAbout = document.getElementById('tab-about');
+
+    const cardImage = document.getElementById('card-image');
+    const cardText = document.getElementById('card-text');
+    const cardVideo = document.getElementById('card-video');
+
+    const panelImage = document.getElementById('panel-image');
+    const panelText = document.getElementById('panel-text');
+    const panelVideo = document.getElementById('panel-video');
+
+    const analyzeBtn = document.getElementById('analyze-btn');
+    const statusBar = document.getElementById('status-bar');
+    const statusText = document.getElementById('status-text');
+    const resultsSection = document.getElementById('results-section');
+
+    const canvas = document.getElementById('analysis-canvas');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+    const allNavLinks = [tabHome, tabImage, tabText, tabVideo, tabAbout];
+
+    function setActiveNav(el) {
+      allNavLinks.forEach(t => t.classList.remove('active'));
+      if (el) el.classList.add('active');
+    }
+
+    function showHome() {
+      currentMode = null;
+      hideWebAlert();
+      setActiveNav(tabHome);
+      toolView.classList.add('hidden');
+      aboutView.classList.add('hidden');
+      homeView.classList.remove('hidden');
+      resultsSection.classList.add('hidden');
+    }
+
+    function showAbout() {
+      currentMode = 'about';
+      hideWebAlert();
+      setActiveNav(tabAbout);
+      homeView.classList.add('hidden');
+      toolView.classList.add('hidden');
+      aboutView.classList.remove('hidden');
+      resultsSection.classList.add('hidden');
+    }
+
+    function switchMode(mode) {
+      currentMode = mode;
+      hideWebAlert();
+      homeView.classList.add('hidden');
+      aboutView.classList.add('hidden');
+      toolView.classList.remove('hidden');
+      [panelImage, panelText, panelVideo].forEach(p => p.classList.add('hidden'));
+
+      if (mode === 'image') {
+        setActiveNav(tabImage);
+        panelImage.classList.remove('hidden');
+      } else if (mode === 'text') {
+        setActiveNav(tabText);
+        panelText.classList.remove('hidden');
+      } else {
+        setActiveNav(tabVideo);
+        panelVideo.classList.remove('hidden');
+      }
+      resultsSection.classList.add('hidden');
+    }
+
+    logoHomeBtn.addEventListener('click', showHome);
+    tabHome.addEventListener('click', showHome);
+    tabImage.addEventListener('click', () => switchMode('image'));
+    tabText.addEventListener('click', () => switchMode('text'));
+    tabVideo.addEventListener('click', () => switchMode('video'));
+    tabAbout.addEventListener('click', showAbout);
+
+    // Klickbare Karten auf der Startseite
+    cardImage.addEventListener('click', () => switchMode('image'));
+    cardText.addEventListener('click', () => switchMode('text'));
+    cardVideo.addEventListener('click', () => switchMode('video'));
+
+    // Image Upload & Drag/Drop + Löschen
+    const imageDropzone = document.getElementById('image-dropzone');
+    const imageInput = document.getElementById('image-input');
+    const imagePlaceholder = document.getElementById('image-placeholder');
+    const imagePreviewWrap = document.getElementById('image-preview-wrap');
+    const imagePreview = document.getElementById('image-preview');
+    const imageFilename = document.getElementById('image-filename');
+    const imageScanLine = document.getElementById('image-scan-line');
+    const imageClearBtn = document.getElementById('image-clear-btn');
+
+    imageDropzone.addEventListener('click', () => imageInput.click());
+    imageInput.addEventListener('change', e => handleImageFile(e.target.files[0]));
+
+    imageDropzone.addEventListener('dragover', e => {
+      e.preventDefault();
+      imageDropzone.classList.add('dragover');
+    });
+    imageDropzone.addEventListener('dragleave', () => imageDropzone.classList.remove('dragover'));
+    imageDropzone.addEventListener('drop', e => {
+      e.preventDefault();
+      imageDropzone.classList.remove('dragover');
+      if (e.dataTransfer.files[0]) handleImageFile(e.dataTransfer.files[0]);
+    });
+
+    function handleImageFile(file) {
+      if (!file || !file.type.startsWith('image/')) return;
+      hideWebAlert();
+      selectedImageFile = file;
+      const url = URL.createObjectURL(file);
+      imagePreview.src = url;
+      imageFilename.textContent = `${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+      imagePlaceholder.classList.add('hidden');
+      imagePreviewWrap.classList.remove('hidden');
+      imagePreviewWrap.classList.add('flex');
+      imageClearBtn.classList.remove('hidden');
+      resultsSection.classList.add('hidden');
+    }
+
+    imageClearBtn.addEventListener('click', () => {
+      selectedImageFile = null;
+      imageInput.value = '';
+      imagePreview.src = '';
+      imageFilename.textContent = '';
+      imagePreviewWrap.classList.add('hidden');
+      imagePreviewWrap.classList.remove('flex');
+      imagePlaceholder.classList.remove('hidden');
+      imageClearBtn.classList.add('hidden');
+      resultsSection.classList.add('hidden');
+      hideWebAlert();
+    });
+
+    // Video Upload & Drag/Drop + Löschen
+    const videoDropzone = document.getElementById('video-dropzone');
+    const videoInput = document.getElementById('video-input');
+    const videoPlaceholder = document.getElementById('video-placeholder');
+    const videoPreviewWrap = document.getElementById('video-preview-wrap');
+    const videoPreview = document.getElementById('video-preview');
+    const videoFilename = document.getElementById('video-filename');
+    const videoScanLine = document.getElementById('video-scan-line');
+    const videoClearBtn = document.getElementById('video-clear-btn');
+
+    videoDropzone.addEventListener('click', e => {
+      if (e.target.tagName !== 'VIDEO') videoInput.click();
+    });
+    videoInput.addEventListener('change', e => handleVideoFile(e.target.files[0]));
+
+    videoDropzone.addEventListener('dragover', e => {
+      e.preventDefault();
+      videoDropzone.classList.add('dragover');
+    });
+    videoDropzone.addEventListener('dragleave', () => videoDropzone.classList.remove('dragover'));
+    videoDropzone.addEventListener('drop', e => {
+      e.preventDefault();
+      videoDropzone.classList.remove('dragover');
+      if (e.dataTransfer.files[0]) handleVideoFile(e.dataTransfer.files[0]);
+    });
+
+    function handleVideoFile(file) {
+      if (!file || !file.type.startsWith('video/')) return;
+      hideWebAlert();
+      selectedVideoFile = file;
+      const url = URL.createObjectURL(file);
+      videoPreview.src = url;
+      videoFilename.textContent = `${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)`;
+      videoPlaceholder.classList.add('hidden');
+      videoPreviewWrap.classList.remove('hidden');
+      videoPreviewWrap.classList.add('flex');
+      videoClearBtn.classList.remove('hidden');
+      resultsSection.classList.add('hidden');
+    }
+
+    videoClearBtn.addEventListener('click', () => {
+      selectedVideoFile = null;
+      videoInput.value = '';
+      videoPreview.src = '';
+      videoFilename.textContent = '';
+      videoPreviewWrap.classList.add('hidden');
+      videoPreviewWrap.classList.remove('flex');
+      videoPlaceholder.classList.remove('hidden');
+      videoClearBtn.classList.add('hidden');
+      resultsSection.classList.add('hidden');
+      hideWebAlert();
+    });
+
+    // Text Counter & Löschen
+    const textInput = document.getElementById('text-input');
+    const textCounter = document.getElementById('text-counter');
+    const textClearBtn = document.getElementById('text-clear-btn');
+
+    textInput.addEventListener('input', () => {
+      hideWebAlert();
+      const val = textInput.value.trim();
+      const words = val ? val.split(/\s+/).length : 0;
+      textCounter.textContent = `${words} Wörter • ${textInput.value.length} Zeichen`;
+    });
+
+    textClearBtn.addEventListener('click', () => {
+      textInput.value = '';
+      textCounter.textContent = '0 Wörter • 0 Zeichen';
+      resultsSection.classList.add('hidden');
+      hideWebAlert();
+    });
+
+    // Helper: Delay
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+    // Analyze Button Handler
+    analyzeBtn.addEventListener('click', async () => {
+      hideWebAlert();
+      resultsSection.classList.add('hidden');
+      analyzeBtn.disabled = true;
+      statusBar.classList.remove('hidden');
+
+      try {
+        let result;
+        if (currentMode === 'image') {
+          if (!selectedImageFile) {
+            showWebAlert('Bitte lade zuerst ein Bild hoch, bevor du die Analyse startest.');
+            return;
+          }
+          imageScanLine.classList.remove('hidden');
+          statusText.textContent = 'Prüfe Bild-Signaturen, Rauschvarianz & Farbverteilung...';
+          await sleep(1100);
+          result = await analyzeImage(selectedImageFile, imagePreview);
+          imageScanLine.classList.add('hidden');
+        } else if (currentMode === 'text') {
+          const text = textInput.value.trim();
+          if (text.length < 40) {
+            showWebAlert('Bitte gib mindestens 40 Zeichen Text ein, damit eine sinnvolle Analyse möglich ist.');
+            return;
+          }
+          statusText.textContent = 'Analysiere Satzlängen-Varianz, Burstiness & KI-Phrasen...';
+          await sleep(900);
+          result = analyzeText(text);
+        } else {
+          if (!selectedVideoFile) {
+            showWebAlert('Bitte lade zuerst ein Video hoch, bevor du die Analyse startest.');
+            return;
+          }
+          videoScanLine.classList.remove('hidden');
+          statusText.textContent = 'Extrahiere Frames & prüfe zeitliche Konsistenz...';
+          await sleep(1000);
+          result = await analyzeVideo(videoPreview, selectedVideoFile);
+          videoScanLine.classList.add('hidden');
+        }
+
+        renderResults(result);
+      } catch (err) {
+        console.error(err);
+        showWebAlert('Fehler bei der Analyse. Bitte versuche es mit einer anderen Datei.');
+      } finally {
+        statusBar.classList.add('hidden');
+        analyzeBtn.disabled = false;
+      }
+    });
+
+    // --- 1. Image Heuristic Analysis ---
+    async function analyzeImage(file, imgEl) {
+      let score = 38;
+      const metrics = [];
+
+      const buffer = await file.slice(0, 65536).arrayBuffer();
+      const bytes = new Uint8Array(buffer);
+      let headerStr = '';
+      for (let i = 0; i < bytes.length; i++) {
+        if (bytes[i] >= 32 && bytes[i] <= 126) headerStr += String.fromCharCode(bytes[i]);
+      }
+
+      const aiKeywords = ['midjourney', 'stable diffusion', 'dall-e', 'dalle', 'comfyui', 'automatic1111', 'firefly', 'imagen', 'flux', 'ai generated', 'c2pa'];
+      const foundMarker = aiKeywords.find(k => headerStr.toLowerCase().includes(k));
+      const hasExif = headerStr.includes('Exif') || headerStr.includes('Canon') || headerStr.includes('Nikon') || headerStr.includes('Sony') || headerStr.includes('iPhone') || headerStr.includes('Apple');
+
+      if (foundMarker) {
+        score += 48;
+        metrics.push({ label: 'Metadaten-Signatur', value: `KI-Marker (${foundMarker})`, status: 'danger' });
+      } else if (hasExif) {
+        score -= 22;
+        metrics.push({ label: 'Kamera-EXIF', value: 'Erkannt (echte Kamera)', status: 'good' });
+      } else {
+        score += 10;
+        metrics.push({ label: 'Metadaten', value: 'Keine EXIF-Daten', status: 'warn' });
+      }
+
+      const w = Math.min(256, imgEl.naturalWidth || 256);
+      const h = Math.min(256, imgEl.naturalHeight || 256);
+      canvas.width = w;
+      canvas.height = h;
+      ctx.drawImage(imgEl, 0, 0, w, h);
+      const data = ctx.getImageData(0, 0, w, h).data;
+
+      let diffSum = 0;
+      let count = 0;
+      let highSat = 0;
+      for (let y = 0; y < h - 1; y += 2) {
+        for (let x = 0; x < w - 1; x += 2) {
+          const idx = (y * w + x) * 4;
+          const idxR = (y * w + x + 1) * 4;
+          const r = data[idx], g = data[idx + 1], b = data[idx + 2];
+          diffSum += Math.abs(r - data[idxR]) + Math.abs(g - data[idxR + 1]) + Math.abs(b - data[idxR + 2]);
+          const max = Math.max(r, g, b);
+          const min = Math.min(r, g, b);
+          if (max > 0 && (max - min) / max > 0.65) highSat++;
+          count++;
+        }
+      }
+
+      const avgDiff = diffSum / (count * 3);
+      const satRatio = (highSat / count) * 100;
+
+      if (avgDiff < 8.5) {
+        score += 14;
+        metrics.push({ label: 'Rausch-Struktur', value: 'Sehr glatt (KI-typisch)', status: 'warn' });
+      } else {
+        score -= 8;
+        metrics.push({ label: 'Rausch-Struktur', value: 'Natürliches Sensorrauschen', status: 'good' });
+      }
+
+      if (satRatio > 28) {
+        score += 10;
+        metrics.push({ label: 'Farbsättigung', value: `${satRatio.toFixed(1)}% (stark erhöht)`, status: 'warn' });
+      } else {
+        metrics.push({ label: 'Farbsättigung', value: `${satRatio.toFixed(1)}% (ausgewogen)`, status: 'good' });
+      }
+
+      const ratio = (imgEl.naturalWidth / imgEl.naturalHeight).toFixed(2);
+      if (imgEl.naturalWidth === 1024 && imgEl.naturalHeight === 1024) {
+        score += 15;
+        metrics.push({ label: 'Auflösung', value: '1024×1024 (KI-Standard)', status: 'danger' });
+      } else {
+        metrics.push({ label: 'Auflösung', value: `${imgEl.naturalWidth}×${imgEl.naturalHeight} (${ratio})`, status: 'good' });
+      }
+
+      return { score: Math.max(4, Math.min(98, Math.round(score))), metrics };
+    }
+
+    // --- 2. Text Heuristic Analysis ---
+    function analyzeText(text) {
+      let score = 35;
+      const metrics = [];
+
+      const sentences = text.split(/[.!?]+/).map(s => s.trim()).filter(Boolean);
+      const words = text.toLowerCase().match(/[a-zäöüß0-9]+/gi) || [];
+      const uniqueWords = new Set(words);
+      const ttr = words.length ? (uniqueWords.size / words.length) : 0;
+
+      const lengths = sentences.map(s => s.split(/\s+/).length);
+      const meanLen = lengths.reduce((a, b) => a + b, 0) / (lengths.length || 1);
+      const variance = lengths.reduce((a, b) => a + Math.pow(b - meanLen, 2), 0) / (lengths.length || 1);
+      const stdDev = Math.sqrt(variance);
+
+      if (sentences.length >= 3 && stdDev < 4.5) {
+        score += 22;
+        metrics.push({ label: 'Satz-Varianz (Burstiness)', value: 'Sehr gleichförmig', status: 'danger' });
+      } else if (stdDev < 7.5) {
+        score += 8;
+        metrics.push({ label: 'Satz-Varianz (Burstiness)', value: 'Mittelmäßig', status: 'warn' });
+      } else {
+        score -= 16;
+        metrics.push({ label: 'Satz-Varianz (Burstiness)', value: 'Hoch (menschlich)', status: 'good' });
+      }
+
+      const aiPhrases = [
+        'zusammenfassend lässt sich sagen', 'darüber hinaus', 'es ist wichtig zu beachten',
+        'in der heutigen zeit', 'abschließend lässt sich', 'im bereich der', 'spielt eine entscheidende rolle',
+        'in conclusion', 'furthermore', 'moreover', 'it is important to note', 'delve into', 'tapestry', 'testament to'
+      ];
+      const lowerText = text.toLowerCase();
+      let phraseHits = 0;
+      aiPhrases.forEach(p => { if (lowerText.includes(p)) phraseHits++; });
+
+      if (phraseHits >= 2) {
+        score += 28;
+        metrics.push({ label: 'KI-Floskeln', value: `${phraseHits} typische Muster`, status: 'danger' });
+      } else if (phraseHits === 1) {
+        score += 12;
+        metrics.push({ label: 'KI-Floskeln', value: '1 Muster erkannt', status: 'warn' });
+      } else {
+        score -= 10;
+        metrics.push({ label: 'KI-Floskeln', value: 'Keine erkannt', status: 'good' });
+      }
+
+      if (words.length > 30 && ttr < 0.52) {
+        score += 10;
+        metrics.push({ label: 'Wort-Diversität', value: `${(ttr * 100).toFixed(0)}% (wiederholend)`, status: 'warn' });
+      } else {
+        metrics.push({ label: 'Wort-Diversität', value: `${(ttr * 100).toFixed(0)}% (reichhaltig)`, status: 'good' });
+      }
+
+      metrics.push({ label: 'Umfang', value: `${words.length} Wörter / ${sentences.length} Sätze`, status: 'good' });
+
+      return { score: Math.max(5, Math.min(97, Math.round(score))), metrics };
+    }
+
+    // --- 3. Video Heuristic Analysis ---
+    async function analyzeVideo(videoEl, file) {
+      let score = 42;
+      const metrics = [];
+
+      const duration = videoEl.duration || 0;
+      if (duration > 0 && duration <= 10.5) {
+        score += 22;
+        metrics.push({ label: 'Videolänge', value: `${duration.toFixed(1)}s (KI-Clip-typisch)`, status: 'warn' });
+      } else {
+        score -= 10;
+        metrics.push({ label: 'Videolänge', value: `${duration.toFixed(1)}s`, status: 'good' });
+      }
+
+      const w = 160, h = 90;
+      canvas.width = w;
+      canvas.height = h;
+      const captureFrame = async (time) => {
+        return new Promise(resolve => {
+          const onSeeked = () => {
+            videoEl.removeEventListener('seeked', onSeeked);
+            ctx.drawImage(videoEl, 0, 0, w, h);
+            resolve(ctx.getImageData(0, 0, w, h).data);
+          };
+          videoEl.addEventListener('seeked', onSeeked);
+          videoEl.currentTime = Math.min(Math.max(0, time), Math.max(0, duration - 0.1));
+        });
+      };
+
+      try {
+        if (duration > 0.5) {
+          const f1 = await captureFrame(duration * 0.2);
+          const f2 = await captureFrame(duration * 0.7);
+          let delta = 0;
+          for (let i = 0; i < f1.length; i += 4) {
+            delta += Math.abs(f1[i] - f2[i]) + Math.abs(f1[i+1] - f2[i+1]) + Math.abs(f1[i+2] - f2[i+2]);
+          }
+          const avgDelta = delta / (w * h * 3);
+          if (avgDelta < 18) {
+            score += 12;
+            metrics.push({ label: 'Bewegungs-Delta', value: 'Sehr statisch', status: 'warn' });
+          } else {
+            score -= 6;
+            metrics.push({ label: 'Bewegungs-Delta', value: 'Dynamisch / natürlich', status: 'good' });
+          }
+        }
+      } catch (e) {
+        metrics.push({ label: 'Frame-Sampling', value: 'Eingeschränkt', status: 'warn' });
+      }
+
+      const mb = (file.size / (1024 * 1024)).toFixed(2);
+      metrics.push({ label: 'Dateigröße', value: `${mb} MB`, status: 'good' });
+      metrics.push({ label: 'Auflösung', value: `${videoEl.videoWidth || '?'}×${videoEl.videoHeight || '?'}`, status: 'good' });
+
+      return { score: Math.max(8, Math.min(96, Math.round(score))), metrics };
+    }
+
+    // --- Render Results ---
+    function renderResults({ score, metrics }) {
+      const gaugeCircle = document.getElementById('gauge-circle');
+      const scoreValue = document.getElementById('score-value');
+      const verdictBadge = document.getElementById('verdict-badge');
+      const verdictTitle = document.getElementById('verdict-title');
+      const verdictDesc = document.getElementById('verdict-desc');
+      const metricsGrid = document.getElementById('metrics-grid');
+
+      const circumference = 314.16;
+      const offset = circumference - (score / 100) * circumference;
+
+      let color = '#00ff9d';
+      let badgeText = 'Wahrscheinlich Echt';
+      let title = 'Sieht menschlich / real aus';
+      let desc = 'Die lokalen Prüfungen zeigen überwiegend natürliche Muster und wenige KI-typische Merkmale.';
+
+      if (score >= 65) {
+        color = '#ff2a85';
+        badgeText = 'Starkes KI-Signal';
+        title = 'Wahrscheinlich KI-generiert';
+        desc = 'Mehrere Indikatoren (Signaturen, Struktur oder Gleichförmigkeit) sprechen deutlich für eine KI-Erstellung.';
+      } else if (score >= 42) {
+        color = '#facc15';
+        badgeText = 'Unklar / Gemischt';
+        title = 'Misch- oder Grenzbereich';
+        desc = 'Der Inhalt weist sowohl natürliche als auch auffällige Muster auf (z. B. nachbearbeitet oder stark komprimiert).';
+      }
+
+      resultsSection.classList.remove('hidden');
+      gaugeCircle.style.stroke = color;
+      gaugeCircle.style.strokeDashoffset = circumference;
+      requestAnimationFrame(() => {
+        gaugeCircle.style.strokeDashoffset = offset;
+      });
+
+      scoreValue.textContent = `${score}%`;
+      scoreValue.style.color = color;
+
+      verdictBadge.textContent = badgeText;
+      verdictBadge.style.color = color;
+      verdictBadge.style.borderColor = color;
+      verdictBadge.style.backgroundColor = `${color}18`;
+
+      verdictTitle.textContent = title;
+      verdictDesc.textContent = desc;
+
+      metricsGrid.innerHTML = metrics.map(m => {
+        const dotColor = m.status === 'danger' ? '#ff2a85' : m.status === 'warn' ? '#facc15' : '#00ff9d';
+        return `
+          <div class="rounded-xl bg-white/[0.04] border border-white/10 p-3 flex items-center justify-between gap-3">
+            <span class="text-xs text-slate-400">${m.label}</span>
+            <span class="text-xs font-mono font-semibold text-right flex items-center gap-1.5" style="color:${dotColor}">
+              <span class="w-1.5 h-1.5 rounded-full" style="background:${dotColor}"></span>
+              ${m.value}
+            </span>
+          </div>
+        `;
+      }).join('');
+
+      resultsSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  </script>
+</body>
+</html>
