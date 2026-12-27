@@ -9,7 +9,7 @@
   <meta property="og:description" content="KIde KI Dedektor ist ein kostenloser KI-Detektor. Prüfe Bilder, Texte und Videos direkt im Browser auf KI-Erstellung." />
   <meta name="description" content="KIde KI Dedektor ist ein kostenloser KI-Detektor. Prüfe Bilder, Texte und Videos direkt im Browser auf KI-Erstellung." />
   <meta name="keywords" content="KIde, KIde KI Dedektor, KI Detektor, KI-Detektor, KI Erkennung, Echt oder KI" />
-  <meta name="author" content="TechGroup Schweiz" />
+  <meta name="author" content="TechGroup" />
   <meta name="robots" content="index, follow" />
 
   <!-- Sofort-Icon für die Browser-Tableiste (SVG) -->
@@ -324,7 +324,7 @@
       </button>
 
       <!-- Navigation oben: Home ganz links, nur die Wörter -->
-      <nav class="flex items-center gap-5 sm:gap-8 order-3 sm:order-2 w-full sm:w-auto justify-center text-sm sm:text-base">
+      <nav class="flex items-center gap-5 sm:gap-8 text-sm sm:text-base">
         <button id="tab-home" type="button" class="nav-link active">Home</button>
         <button id="tab-image" type="button" class="nav-link">Bild</button>
         <button id="tab-text" type="button" class="nav-link">
@@ -332,11 +332,6 @@
         </button>
         <button id="tab-video" type="button" class="nav-link">Video</button>
       </nav>
-
-      <!-- Über TechGroup ganz rechts: nur die Wörter -->
-      <button id="tab-about" type="button" class="nav-link order-2 sm:order-3 text-sm sm:text-base">
-        Über TechGroup
-      </button>
     </div>
   </header>
 
@@ -369,34 +364,6 @@
           <p class="text-[#b829ff] font-semibold text-lg mb-2">Video-Analyse</p>
           <p class="text-sm text-slate-400 leading-relaxed">Prüft Videolänge, Dateigröße, Auflösung und Bewegungs-Delta der Frames.</p>
         </button>
-      </div>
-    </section>
-
-    <!-- ÜBER TECHGROUP (eigene Seite im gleichen Stil) -->
-    <section id="about-view" class="hidden glass-card rounded-3xl p-8 sm:p-12 neon-border-active max-w-4xl w-full mx-auto">
-      <div class="flex items-center gap-4 mb-6">
-        <div class="w-12 h-12 rounded-2xl bg-[#b829ff]/15 border border-[#b829ff]/40 flex items-center justify-center text-[#b829ff]">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-          </svg>
-        </div>
-        <div>
-          <h2 class="text-3xl sm:text-4xl font-bold text-white">Über TechGroup</h2>
-          <p class="text-xs font-mono text-[#00f5ff] uppercase tracking-widest mt-1">Schweiz</p>
-        </div>
-      </div>
-      <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-8">
-        KIde KI Dedektor ist ein Projekt von TechGroup. Wir kommen aus der Schweiz und wollen bestmögliche Webseiten für dich auf den Markt bringen! Wir haben unter anderem auch KnowitAll gemacht.
-      </p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-5">
-          <p class="text-[#00f5ff] font-semibold mb-1">Unsere Mission</p>
-          <p class="text-sm text-slate-400">Moderne, schnelle und hilfreiche Webseiten direkt für den Alltag.</p>
-        </div>
-        <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-5">
-          <p class="text-[#b829ff] font-semibold mb-1">Weitere Projekte</p>
-          <p class="text-sm text-slate-400">Unter anderem KnowitAll und KIde KI Dedektor — entwickelt von TechGroup Schweiz.</p>
-        </div>
       </div>
     </section>
 
@@ -534,7 +501,7 @@
             <div id="metrics-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2"></div>
 
             <div class="rounded-xl bg-white/5 border border-white/10 p-3.5 text-xs text-slate-400 leading-relaxed">
-              <strong class="text-slate-200">Transparenz-Hinweis:</strong> KIde KI Dedektor arbeitet zu 100 % lokal in deinem Browser mit heuristischen Prüfungen (Metadaten, Rauschverteilung, Sprachvarianz, Frame-Deltas). Die Ergebnisse sind eine fundierte Einschätzung und keine 100-%-Garantie.
+              <strong class="text-slate-200">Transparenz-Hinweis:</strong> KIde KI Dedektor arbeitet zu 100 % lokal in deinem Browser mit erweiterten heuristischen Prüfungen (Metadaten, Pixel-Rauschverteilung, Sprachvarianz, Multi-Frame-Deltas). Die Ergebnisse sind eine fundierte Einschätzung und keine 100-%-Garantie.
             </div>
           </div>
         </div>
@@ -625,7 +592,6 @@
 
     // Views & Navigation Elements
     const homeView = document.getElementById('home-view');
-    const aboutView = document.getElementById('about-view');
     const toolView = document.getElementById('tool-view');
     const logoHomeBtn = document.getElementById('logo-home-btn');
 
@@ -633,7 +599,6 @@
     const tabImage = document.getElementById('tab-image');
     const tabText = document.getElementById('tab-text');
     const tabVideo = document.getElementById('tab-video');
-    const tabAbout = document.getElementById('tab-about');
 
     const cardImage = document.getElementById('card-image');
     const cardText = document.getElementById('card-text');
@@ -651,7 +616,7 @@
     const canvas = document.getElementById('analysis-canvas');
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
 
-    const allNavLinks = [tabHome, tabImage, tabText, tabVideo, tabAbout];
+    const allNavLinks = [tabHome, tabImage, tabText, tabVideo];
 
     function setActiveNav(el) {
       allNavLinks.forEach(t => t.classList.remove('active'));
@@ -663,18 +628,7 @@
       hideWebAlert();
       setActiveNav(tabHome);
       toolView.classList.add('hidden');
-      aboutView.classList.add('hidden');
       homeView.classList.remove('hidden');
-      resultsSection.classList.add('hidden');
-    }
-
-    function showAbout() {
-      currentMode = 'about';
-      hideWebAlert();
-      setActiveNav(tabAbout);
-      homeView.classList.add('hidden');
-      toolView.classList.add('hidden');
-      aboutView.classList.remove('hidden');
       resultsSection.classList.add('hidden');
     }
 
@@ -682,7 +636,6 @@
       currentMode = mode;
       hideWebAlert();
       homeView.classList.add('hidden');
-      aboutView.classList.add('hidden');
       toolView.classList.remove('hidden');
       [panelImage, panelText, panelVideo].forEach(p => p.classList.add('hidden'));
 
@@ -704,7 +657,6 @@
     tabImage.addEventListener('click', () => switchMode('image'));
     tabText.addEventListener('click', () => switchMode('text'));
     tabVideo.addEventListener('click', () => switchMode('video'));
-    tabAbout.addEventListener('click', showAbout);
 
     // Klickbare Karten auf der Startseite
     cardImage.addEventListener('click', () => switchMode('image'));
@@ -853,7 +805,7 @@
           }
           imageScanLine.classList.remove('hidden');
           statusText.textContent = 'Prüfe Bild-Signaturen, Rauschvarianz & Farbverteilung...';
-          await sleep(1100);
+          await sleep(1000);
           result = await analyzeImage(selectedImageFile, imagePreview);
           imageScanLine.classList.add('hidden');
         } else if (currentMode === 'text') {
@@ -863,7 +815,7 @@
             return;
           }
           statusText.textContent = 'Analysiere Satzlängen-Varianz, Burstiness & KI-Phrasen...';
-          await sleep(900);
+          await sleep(850);
           result = analyzeText(text);
         } else {
           if (!selectedVideoFile) {
@@ -871,7 +823,7 @@
             return;
           }
           videoScanLine.classList.remove('hidden');
-          statusText.textContent = 'Extrahiere Frames & prüfe zeitliche Konsistenz...';
+          statusText.textContent = 'Extrahiere mehrere Frames & prüfe zeitliche Konsistenz...';
           await sleep(1000);
           result = await analyzeVideo(videoPreview, selectedVideoFile);
           videoScanLine.classList.add('hidden');
@@ -887,35 +839,51 @@
       }
     });
 
-    // --- 1. Image Heuristic Analysis ---
+    // --- 1. VERBESSERTE Bild-Analyse (Heuristiken) ---
     async function analyzeImage(file, imgEl) {
-      let score = 38;
+      let score = 40;
       const metrics = [];
 
-      const buffer = await file.slice(0, 65536).arrayBuffer();
+      // 1a. Metadaten / Binär-Header tiefer scannen (erste 131 KB)
+      const buffer = await file.slice(0, 131072).arrayBuffer();
       const bytes = new Uint8Array(buffer);
       let headerStr = '';
       for (let i = 0; i < bytes.length; i++) {
         if (bytes[i] >= 32 && bytes[i] <= 126) headerStr += String.fromCharCode(bytes[i]);
       }
+      const lowerHeader = headerStr.toLowerCase();
+      const lowerName = (file.name || '').toLowerCase();
 
-      const aiKeywords = ['midjourney', 'stable diffusion', 'dall-e', 'dalle', 'comfyui', 'automatic1111', 'firefly', 'imagen', 'flux', 'ai generated', 'c2pa'];
-      const foundMarker = aiKeywords.find(k => headerStr.toLowerCase().includes(k));
-      const hasExif = headerStr.includes('Exif') || headerStr.includes('Canon') || headerStr.includes('Nikon') || headerStr.includes('Sony') || headerStr.includes('iPhone') || headerStr.includes('Apple');
+      const aiKeywords = [
+        'midjourney', 'stable diffusion', 'dall-e', 'dalle', 'comfyui', 'automatic1111',
+        'firefly', 'imagen', 'flux', 'ai generated', 'c2pa', 'openai', 'leonardo',
+        'ideogram', 'recraft', 'synthesized', 'diffusion', 'sdxl', 'novelai', 'gemini'
+      ];
+      const foundMarker = aiKeywords.find(k => lowerHeader.includes(k));
+      const foundInName = aiKeywords.find(k => lowerName.includes(k));
+      const hasCameraExif =
+        headerStr.includes('Exif') &&
+        (headerStr.includes('Canon') || headerStr.includes('Nikon') || headerStr.includes('Sony') ||
+         headerStr.includes('iPhone') || headerStr.includes('Apple') || headerStr.includes('Samsung') ||
+         headerStr.includes('Fujifilm') || headerStr.includes('Leica') || headerStr.includes('Pixel'));
 
-      if (foundMarker) {
+      if (foundMarker || foundInName) {
         score += 48;
-        metrics.push({ label: 'Metadaten-Signatur', value: `KI-Marker (${foundMarker})`, status: 'danger' });
-      } else if (hasExif) {
-        score -= 22;
-        metrics.push({ label: 'Kamera-EXIF', value: 'Erkannt (echte Kamera)', status: 'good' });
+        metrics.push({ label: 'KI-Signatur', value: `Erkannt (${foundMarker || foundInName})`, status: 'danger' });
+      } else if (hasCameraExif) {
+        score -= 28;
+        metrics.push({ label: 'Kamera-EXIF', value: 'Echte Kamera erkannt', status: 'good' });
+      } else if (headerStr.includes('Exif')) {
+        score -= 8;
+        metrics.push({ label: 'Metadaten', value: 'Basis-EXIF vorhanden', status: 'good' });
       } else {
-        score += 10;
-        metrics.push({ label: 'Metadaten', value: 'Keine EXIF-Daten', status: 'warn' });
+        score += 12;
+        metrics.push({ label: 'Metadaten', value: 'Keine EXIF-Daten (typisch KI/Web)', status: 'warn' });
       }
 
-      const w = Math.min(256, imgEl.naturalWidth || 256);
-      const h = Math.min(256, imgEl.naturalHeight || 256);
+      // 1b. Pixel-Analyse (Rauschen horizontal + vertikal, Sättigung, Kontrast)
+      const w = Math.min(320, imgEl.naturalWidth || 320);
+      const h = Math.min(320, imgEl.naturalHeight || 320);
       canvas.width = w;
       canvas.height = h;
       ctx.drawImage(imgEl, 0, 0, w, h);
@@ -924,96 +892,158 @@
       let diffSum = 0;
       let count = 0;
       let highSat = 0;
-      for (let y = 0; y < h - 1; y += 2) {
-        for (let x = 0; x < w - 1; x += 2) {
+      let flatPixels = 0;
+      let lumSum = 0;
+      let lumSqSum = 0;
+
+      for (let y = 1; y < h - 1; y += 2) {
+        for (let x = 1; x < w - 1; x += 2) {
           const idx = (y * w + x) * 4;
           const idxR = (y * w + x + 1) * 4;
+          const idxD = ((y + 1) * w + x) * 4;
           const r = data[idx], g = data[idx + 1], b = data[idx + 2];
-          diffSum += Math.abs(r - data[idxR]) + Math.abs(g - data[idxR + 1]) + Math.abs(b - data[idxR + 2]);
+
+          const dH = Math.abs(r - data[idxR]) + Math.abs(g - data[idxR + 1]) + Math.abs(b - data[idxR + 2]);
+          const dV = Math.abs(r - data[idxD]) + Math.abs(g - data[idxD + 1]) + Math.abs(b - data[idxD + 2]);
+          const localDiff = (dH + dV) / 6;
+          diffSum += localDiff;
+          if (localDiff < 1.8) flatPixels++;
+
           const max = Math.max(r, g, b);
           const min = Math.min(r, g, b);
-          if (max > 0 && (max - min) / max > 0.65) highSat++;
+          if (max > 20 && (max - min) / max > 0.62) highSat++;
+
+          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+          lumSum += lum;
+          lumSqSum += lum * lum;
           count++;
         }
       }
 
-      const avgDiff = diffSum / (count * 3);
-      const satRatio = (highSat / count) * 100;
+      const avgDiff = diffSum / (count || 1);
+      const flatRatio = (flatPixels / (count || 1)) * 100;
+      const satRatio = (highSat / (count || 1)) * 100;
+      const meanLum = lumSum / (count || 1);
+      const lumStd = Math.sqrt(Math.max(0, lumSqSum / (count || 1) - meanLum * meanLum));
 
-      if (avgDiff < 8.5) {
+      if (avgDiff < 6.5 || flatRatio > 48) {
+        score += 18;
+        metrics.push({ label: 'Rausch-Struktur', value: `Sehr glatt (${flatRatio.toFixed(0)}% flach)`, status: 'danger' });
+      } else if (avgDiff < 10.5) {
+        score += 8;
+        metrics.push({ label: 'Rausch-Struktur', value: 'Relativ glatt', status: 'warn' });
+      } else {
+        score -= 10;
+        metrics.push({ label: 'Rausch-Struktur', value: 'Natürliche Textur/Rauschen', status: 'good' });
+      }
+
+      if (satRatio > 30) {
         score += 14;
-        metrics.push({ label: 'Rausch-Struktur', value: 'Sehr glatt (KI-typisch)', status: 'warn' });
+        metrics.push({ label: 'Farbsättigung', value: `${satRatio.toFixed(1)}% (stark erhöht)`, status: 'danger' });
+      } else if (satRatio > 20) {
+        score += 6;
+        metrics.push({ label: 'Farbsättigung', value: `${satRatio.toFixed(1)}% (leicht erhöht)`, status: 'warn' });
       } else {
-        score -= 8;
-        metrics.push({ label: 'Rausch-Struktur', value: 'Natürliches Sensorrauschen', status: 'good' });
+        metrics.push({ label: 'Farbsättigung', value: `${satRatio.toFixed(1)}% (natürlich)`, status: 'good' });
       }
 
-      if (satRatio > 28) {
-        score += 10;
-        metrics.push({ label: 'Farbsättigung', value: `${satRatio.toFixed(1)}% (stark erhöht)`, status: 'warn' });
+      if (lumStd > 68) {
+        score += 6;
+        metrics.push({ label: 'Kontrast-Dynamik', value: 'HDR-/KI-typisch hoch', status: 'warn' });
       } else {
-        metrics.push({ label: 'Farbsättigung', value: `${satRatio.toFixed(1)}% (ausgewogen)`, status: 'good' });
+        metrics.push({ label: 'Kontrast-Dynamik', value: 'Ausgewogen', status: 'good' });
       }
 
-      const ratio = (imgEl.naturalWidth / imgEl.naturalHeight).toFixed(2);
-      if (imgEl.naturalWidth === 1024 && imgEl.naturalHeight === 1024) {
-        score += 15;
-        metrics.push({ label: 'Auflösung', value: '1024×1024 (KI-Standard)', status: 'danger' });
+      // 1c. Typische KI-Auflösungen & Seitenverhältnisse prüfen
+      const nw = imgEl.naturalWidth || 0;
+      const nh = imgEl.naturalHeight || 0;
+      const aiSizes = [
+        '1024x1024', '512x512', '768x768', '1024x1792', '1792x1024',
+        '896x1152', '1152x896', '832x1216', '1216x832', '1344x768', '768x1344', '1408x768', '768x1408'
+      ];
+      const sizeKey = `${nw}x${nh}`;
+      if (aiSizes.includes(sizeKey)) {
+        score += 20;
+        metrics.push({ label: 'Auflösung', value: `${nw}×${nh} (KI-Standard)`, status: 'danger' });
+      } else if (nw > 0 && nh > 0 && nw === nh) {
+        score += 8;
+        metrics.push({ label: 'Auflösung', value: `${nw}×${nh} (quadratisch)`, status: 'warn' });
       } else {
-        metrics.push({ label: 'Auflösung', value: `${imgEl.naturalWidth}×${imgEl.naturalHeight} (${ratio})`, status: 'good' });
+        metrics.push({ label: 'Auflösung', value: `${nw}×${nh}`, status: 'good' });
       }
 
       return { score: Math.max(4, Math.min(98, Math.round(score))), metrics };
     }
 
-    // --- 2. Text Heuristic Analysis ---
+    // --- 2. VERBESSERTE Text-Analyse (Heuristiken) ---
     function analyzeText(text) {
-      let score = 35;
+      let score = 34;
       const metrics = [];
 
-      const sentences = text.split(/[.!?]+/).map(s => s.trim()).filter(Boolean);
+      const sentences = text.split(/[.!?]+/).map(s => s.trim()).filter(s => s.length > 2);
       const words = text.toLowerCase().match(/[a-zäöüß0-9]+/gi) || [];
       const uniqueWords = new Set(words);
       const ttr = words.length ? (uniqueWords.size / words.length) : 0;
 
+      // 2a. Satzlängen-Varianz (Burstiness)
       const lengths = sentences.map(s => s.split(/\s+/).length);
       const meanLen = lengths.reduce((a, b) => a + b, 0) / (lengths.length || 1);
       const variance = lengths.reduce((a, b) => a + Math.pow(b - meanLen, 2), 0) / (lengths.length || 1);
       const stdDev = Math.sqrt(variance);
 
-      if (sentences.length >= 3 && stdDev < 4.5) {
-        score += 22;
-        metrics.push({ label: 'Satz-Varianz (Burstiness)', value: 'Sehr gleichförmig', status: 'danger' });
-      } else if (stdDev < 7.5) {
-        score += 8;
+      if (sentences.length >= 3 && stdDev < 4.2) {
+        score += 24;
+        metrics.push({ label: 'Satz-Varianz (Burstiness)', value: 'Sehr gleichförmig (KI-typisch)', status: 'danger' });
+      } else if (stdDev < 6.8) {
+        score += 10;
         metrics.push({ label: 'Satz-Varianz (Burstiness)', value: 'Mittelmäßig', status: 'warn' });
       } else {
-        score -= 16;
+        score -= 14;
         metrics.push({ label: 'Satz-Varianz (Burstiness)', value: 'Hoch (menschlich)', status: 'good' });
       }
 
+      // 2b. Erweiterte Liste typischer KI-Floskeln (DE & EN)
       const aiPhrases = [
         'zusammenfassend lässt sich sagen', 'darüber hinaus', 'es ist wichtig zu beachten',
         'in der heutigen zeit', 'abschließend lässt sich', 'im bereich der', 'spielt eine entscheidende rolle',
-        'in conclusion', 'furthermore', 'moreover', 'it is important to note', 'delve into', 'tapestry', 'testament to'
+        'ein entscheidender faktor', 'von entscheidender bedeutung', 'bietet eine vielzahl von',
+        'es lässt sich feststellen', 'zusammenfassend lässt sich', 'insgesamt lässt sich sagen',
+        'nicht nur, sondern auch', 'auf der anderen seite', 'einerseits', 'andererseits',
+        'in einer welt, in der', 'letztendlich ist es', 'es ist erwähnenswert',
+        'eine breite palette', 'tauchen wir ein', 'wie können wir', 'das potenzial von',
+        'in conclusion', 'furthermore', 'moreover', 'it is important to note', 'delve into',
+        'tapestry', 'testament to', 'in today\'s fast-paced', 'it\'s worth noting',
+        'plays a crucial role', 'a wide range of', 'on the other hand', 'ultimately',
+        'landscape of', 'navigate the', 'seamless', 'robust', 'game-changer', 'pivotal'
       ];
       const lowerText = text.toLowerCase();
       let phraseHits = 0;
       aiPhrases.forEach(p => { if (lowerText.includes(p)) phraseHits++; });
 
-      if (phraseHits >= 2) {
-        score += 28;
+      if (phraseHits >= 3) {
+        score += 32;
         metrics.push({ label: 'KI-Floskeln', value: `${phraseHits} typische Muster`, status: 'danger' });
-      } else if (phraseHits === 1) {
-        score += 12;
-        metrics.push({ label: 'KI-Floskeln', value: '1 Muster erkannt', status: 'warn' });
+      } else if (phraseHits >= 1) {
+        score += phraseHits * 11;
+        metrics.push({ label: 'KI-Floskeln', value: `${phraseHits} Muster erkannt`, status: 'warn' });
       } else {
         score -= 10;
         metrics.push({ label: 'KI-Floskeln', value: 'Keine erkannt', status: 'good' });
       }
 
-      if (words.length > 30 && ttr < 0.52) {
-        score += 10;
+      // 2c. Wiederholte Satzanfänge prüfen
+      const starters = sentences.map(s => s.split(/\s+/)[0]?.toLowerCase() || '');
+      const starterCounts = {};
+      starters.forEach(st => { if (st) starterCounts[st] = (starterCounts[st] || 0) + 1; });
+      const repeatedStarters = Object.values(starterCounts).filter(c => c >= 3).length;
+      if (repeatedStarters > 0) {
+        score += 12;
+        metrics.push({ label: 'Satzanfänge', value: 'Wiederholt / schematisch', status: 'warn' });
+      }
+
+      // 2d. Wort-Diversität (Type-Token-Ratio)
+      if (words.length > 35 && ttr < 0.50) {
+        score += 12;
         metrics.push({ label: 'Wort-Diversität', value: `${(ttr * 100).toFixed(0)}% (wiederholend)`, status: 'warn' });
       } else {
         metrics.push({ label: 'Wort-Diversität', value: `${(ttr * 100).toFixed(0)}% (reichhaltig)`, status: 'good' });
@@ -1024,20 +1054,39 @@
       return { score: Math.max(5, Math.min(97, Math.round(score))), metrics };
     }
 
-    // --- 3. Video Heuristic Analysis ---
+    // --- 3. VERBESSERTE Video-Analyse (Multi-Frame-Sampling) ---
     async function analyzeVideo(videoEl, file) {
       let score = 42;
       const metrics = [];
 
+      const lowerName = (file.name || '').toLowerCase();
+      const aiVideoNames = ['sora', 'runway', 'pika', 'kling', 'luma', 'veo', 'gen-2', 'gen-3', 'haiper', 'minimax', 'ai_video'];
+      const nameHit = aiVideoNames.find(k => lowerName.includes(k));
+      if (nameHit) {
+        score += 36;
+        metrics.push({ label: 'Dateiname-Hinweis', value: `KI-Tool (${nameHit})`, status: 'danger' });
+      }
+
       const duration = videoEl.duration || 0;
       if (duration > 0 && duration <= 10.5) {
-        score += 22;
+        score += 20;
         metrics.push({ label: 'Videolänge', value: `${duration.toFixed(1)}s (KI-Clip-typisch)`, status: 'warn' });
       } else {
         score -= 10;
         metrics.push({ label: 'Videolänge', value: `${duration.toFixed(1)}s`, status: 'good' });
       }
 
+      // Bitrate-Check (MB pro Sekunde)
+      const mb = file.size / (1024 * 1024);
+      const mbPerSec = duration > 0 ? mb / duration : 0;
+      if (duration > 0 && mbPerSec < 0.35) {
+        score += 8;
+        metrics.push({ label: 'Bitrate', value: `${mbPerSec.toFixed(2)} MB/s (stark komprimiert)`, status: 'warn' });
+      } else {
+        metrics.push({ label: 'Dateigröße', value: `${mb.toFixed(2)} MB`, status: 'good' });
+      }
+
+      // Multi-Frame-Sampling an 5 Zeitpunkten
       const w = 160, h = 90;
       canvas.width = w;
       canvas.height = h;
@@ -1054,31 +1103,58 @@
       };
 
       try {
-        if (duration > 0.5) {
-          const f1 = await captureFrame(duration * 0.2);
-          const f2 = await captureFrame(duration * 0.7);
-          let delta = 0;
-          for (let i = 0; i < f1.length; i += 4) {
-            delta += Math.abs(f1[i] - f2[i]) + Math.abs(f1[i+1] - f2[i+1]) + Math.abs(f1[i+2] - f2[i+2]);
+        if (duration > 0.6) {
+          const points = [0.1, 0.3, 0.5, 0.7, 0.9];
+          const frames = [];
+          for (const p of points) {
+            frames.push(await captureFrame(duration * p));
           }
-          const avgDelta = delta / (w * h * 3);
-          if (avgDelta < 18) {
-            score += 12;
-            metrics.push({ label: 'Bewegungs-Delta', value: 'Sehr statisch', status: 'warn' });
+
+          let totalDelta = 0;
+          let satTotal = 0;
+          let pairs = 0;
+
+          for (let f = 0; f < frames.length - 1; f++) {
+            const a = frames[f], b = frames[f + 1];
+            let delta = 0;
+            for (let i = 0; i < a.length; i += 4) {
+              delta += Math.abs(a[i] - b[i]) + Math.abs(a[i+1] - b[i+1]) + Math.abs(a[i+2] - b[i+2]);
+              const max = Math.max(a[i], a[i+1], a[i+2]);
+              const min = Math.min(a[i], a[i+1], a[i+2]);
+              if (max > 20 && (max - min) / max > 0.62) satTotal++;
+            }
+            totalDelta += delta / (w * h * 3);
+            pairs++;
+          }
+
+          const avgDelta = totalDelta / (pairs || 1);
+          const avgSat = (satTotal / (pairs * w * h)) * 100;
+
+          if (avgDelta < 14) {
+            score += 14;
+            metrics.push({ label: 'Bewegungs-Delta', value: 'Sehr statisch / slow-mo', status: 'danger' });
+          } else if (avgDelta < 22) {
+            score += 6;
+            metrics.push({ label: 'Bewegungs-Delta', value: 'Relativ ruhig', status: 'warn' });
           } else {
-            score -= 6;
+            score -= 8;
             metrics.push({ label: 'Bewegungs-Delta', value: 'Dynamisch / natürlich', status: 'good' });
+          }
+
+          if (avgSat > 28) {
+            score += 10;
+            metrics.push({ label: 'Farbsättigung', value: `${avgSat.toFixed(0)}% (überhöht)`, status: 'warn' });
           }
         }
       } catch (e) {
         metrics.push({ label: 'Frame-Sampling', value: 'Eingeschränkt', status: 'warn' });
       }
 
-      const mb = (file.size / (1024 * 1024)).toFixed(2);
-      metrics.push({ label: 'Dateigröße', value: `${mb} MB`, status: 'good' });
-      metrics.push({ label: 'Auflösung', value: `${videoEl.videoWidth || '?'}×${videoEl.videoHeight || '?'}`, status: 'good' });
+      const vw = videoEl.videoWidth || 0;
+      const vh = videoEl.videoHeight || 0;
+      metrics.push({ label: 'Auflösung', value: `${vw || '?'}×${vh || '?'}`, status: 'good' });
 
-      return { score: Math.max(8, Math.min(96, Math.round(score))), metrics };
+      return { score: Math.max(8, Math.min(97, Math.round(score))), metrics };
     }
 
     // --- Render Results ---
