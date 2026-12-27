@@ -6,6 +6,7 @@
   <title>KIde KI Dedektor — Kostenloser KI-Detektor für Bild, Text &amp; Video</title>
   <meta property="og:site_name" content="KIde KI Dedektor" />
   <meta property="og:title" content="KIde KI Dedektor" />
+  <meta property="og:url" content="https://tech-group-new.github.io/KIde3/" />
   <meta property="og:description" content="KIde KI Dedektor ist ein kostenloser KI-Detektor. Prüfe Bilder, Texte und Videos direkt im Browser auf KI-Erstellung." />
   <meta name="description" content="KIde KI Dedektor ist ein kostenloser KI-Detektor. Prüfe Bilder, Texte und Videos direkt im Browser auf KI-Erstellung." />
   <meta name="keywords" content="KIde, KIde KI Dedektor, KI Detektor, KI-Detektor, KI Erkennung, Echt oder KI" />
@@ -15,17 +16,18 @@
   <!-- Sofort-Icon für die Browser-Tableiste (SVG) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2300f5ff'/%3E%3Cstop offset='100%25' stop-color='%23b829ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='24' height='24' rx='6' fill='url(%23g)'/%3E%3Cpath d='M12 5L5 9l7 4 7-4-7-4zM5 15l7 4 7-4M5 12l7 4 7-4' stroke='%2307070b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
 
-  <!-- Zusätzlich für Google, sobald favicon.png im selben Ordner liegt -->
-  <link rel="icon" type="image/png" sizes="96x96" href="favicon.png" />
-  <link rel="apple-touch-icon" href="favicon.png" />
+  <!-- Echte Bilddatei für Google (muss als favicon.png im KIde3-Ordner liegen) -->
+  <link rel="icon" type="image/png" sizes="96x96" href="https://tech-group-new.github.io/KIde3/favicon.png" />
+  <link rel="apple-touch-icon" href="https://tech-group-new.github.io/KIde3/favicon.png" />
 
-  <!-- Strukturierte Daten für Google (Webseiten-Name) -->
+  <!-- Strukturierte Daten für Google (ersetzt "GitHub Pages documentation") -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "KIde KI Dedektor",
-    "url": "https://jj-goodgood.github.io/Kide./"
+    "alternateName": "KIde",
+    "url": "https://tech-group-new.github.io/KIde3/"
   }
   </script>
 
@@ -844,7 +846,6 @@
       let score = 40;
       const metrics = [];
 
-      // 1a. Metadaten / Binär-Header tiefer scannen (erste 131 KB)
       const buffer = await file.slice(0, 131072).arrayBuffer();
       const bytes = new Uint8Array(buffer);
       let headerStr = '';
@@ -881,7 +882,6 @@
         metrics.push({ label: 'Metadaten', value: 'Keine EXIF-Daten (typisch KI/Web)', status: 'warn' });
       }
 
-      // 1b. Pixel-Analyse (Rauschen horizontal + vertikal, Sättigung, Kontrast)
       const w = Math.min(320, imgEl.naturalWidth || 320);
       const h = Math.min(320, imgEl.naturalHeight || 320);
       canvas.width = w;
@@ -954,7 +954,6 @@
         metrics.push({ label: 'Kontrast-Dynamik', value: 'Ausgewogen', status: 'good' });
       }
 
-      // 1c. Typische KI-Auflösungen & Seitenverhältnisse prüfen
       const nw = imgEl.naturalWidth || 0;
       const nh = imgEl.naturalHeight || 0;
       const aiSizes = [
@@ -985,7 +984,6 @@
       const uniqueWords = new Set(words);
       const ttr = words.length ? (uniqueWords.size / words.length) : 0;
 
-      // 2a. Satzlängen-Varianz (Burstiness)
       const lengths = sentences.map(s => s.split(/\s+/).length);
       const meanLen = lengths.reduce((a, b) => a + b, 0) / (lengths.length || 1);
       const variance = lengths.reduce((a, b) => a + Math.pow(b - meanLen, 2), 0) / (lengths.length || 1);
@@ -1002,7 +1000,6 @@
         metrics.push({ label: 'Satz-Varianz (Burstiness)', value: 'Hoch (menschlich)', status: 'good' });
       }
 
-      // 2b. Erweiterte Liste typischer KI-Floskeln (DE & EN)
       const aiPhrases = [
         'zusammenfassend lässt sich sagen', 'darüber hinaus', 'es ist wichtig zu beachten',
         'in der heutigen zeit', 'abschließend lässt sich', 'im bereich der', 'spielt eine entscheidende rolle',
@@ -1031,7 +1028,6 @@
         metrics.push({ label: 'KI-Floskeln', value: 'Keine erkannt', status: 'good' });
       }
 
-      // 2c. Wiederholte Satzanfänge prüfen
       const starters = sentences.map(s => s.split(/\s+/)[0]?.toLowerCase() || '');
       const starterCounts = {};
       starters.forEach(st => { if (st) starterCounts[st] = (starterCounts[st] || 0) + 1; });
@@ -1041,7 +1037,6 @@
         metrics.push({ label: 'Satzanfänge', value: 'Wiederholt / schematisch', status: 'warn' });
       }
 
-      // 2d. Wort-Diversität (Type-Token-Ratio)
       if (words.length > 35 && ttr < 0.50) {
         score += 12;
         metrics.push({ label: 'Wort-Diversität', value: `${(ttr * 100).toFixed(0)}% (wiederholend)`, status: 'warn' });
@@ -1076,7 +1071,6 @@
         metrics.push({ label: 'Videolänge', value: `${duration.toFixed(1)}s`, status: 'good' });
       }
 
-      // Bitrate-Check (MB pro Sekunde)
       const mb = file.size / (1024 * 1024);
       const mbPerSec = duration > 0 ? mb / duration : 0;
       if (duration > 0 && mbPerSec < 0.35) {
@@ -1086,7 +1080,6 @@
         metrics.push({ label: 'Dateigröße', value: `${mb.toFixed(2)} MB`, status: 'good' });
       }
 
-      // Multi-Frame-Sampling an 5 Zeitpunkten
       const w = 160, h = 90;
       canvas.width = w;
       canvas.height = h;
